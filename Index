@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manu Interactive — Independent Action Games</title>
+<meta name="description" content="Manu Interactive is an independent game studio building premium action experiences, starting with The Devil Of The Day.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader">
+    <div class="seal-mark"><img src="assets/logo.png" alt="Manu Interactive logo"></div>
+    <p>Preparing the Dojo</p>
+  </div>
+
+  <div id="petals"></div>
+
+  <div class="background">
+    <div class="wash"></div>
+    <div class="wash two"></div>
+    <div class="vertical-kanji">影</div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="mark"><img src="assets/logo.png" alt="Manu Interactive logo"></span>
+        <div>
+          <h2>Manu</h2>
+          <span>Interactive</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="hire-btn">Work With Us</a>
+      <div class="menu">☰</div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <span class="eyebrow jp">一刀 — Est. Independent Studio</span>
+      <h1>
+        <span class="line-mask"><span>CRAFTING</span></span>
+        <span class="line-mask"><span>IMMERSIVE</span></span>
+        <span class="line-mask"><span>ACTION EXPERIENCES</span></span>
+      </h1>
+      <p>Manu Interactive is an independent game studio focused on building premium action experiences powered by Unreal Engine 5. Every system, environment, and mechanic is designed with craftsmanship, technical excellence, and player immersion in mind.</p>
+      <div class="hero-buttons">
+        <a href="games.html" class="btn-dark">Enter the Games</a>
+        <a href="about.html" class="btn-outline">Meet the Studio</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="assets/samurai.png" alt="A masked samurai — the mark of Manu Interactive">
+      <div class="eye-glow"></div>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="title">
+      <span class="eyebrow jp">道 — The Path</span>
+      <h2>Three ways in.</h2>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar seal-reveal">
+        <span class="num jp">壱</span>
+        <h3>Our Games</h3>
+        <p>Explore The Devil Of The Day, our current project, and stay tuned for future titles from Manu Interactive.</p>
+        <a href="games.html">See the Games →</a>
+      </div>
+      <div class="pillar seal-reveal">
+        <span class="num jp">弐</span>
+        <h3>The Studio</h3>
+        <p>Who's behind Manu Interactive, why it exists, and the person building it from the ground up.</p>
+        <a href="about.html">Read the Story →</a>
+      </div>
+      <div class="pillar seal-reveal">
+        <span class="num jp">参</span>
+        <h3>Get In Touch</h3>
+        <p>Press, playtesting, collaboration, or just a note — every message is read personally.</p>
+        <a href="contact.html">Send a Dispatch →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <p class="seal-reveal">We believe exceptional games are built through <span class="accent">craftsmanship</span>, <span class="accent">innovation</span>, and an unwavering focus on the player — one deliberate strike at a time.</p>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>UNREAL ENGINE 5</span><span class="dot">・</span>
+      <span>ACTION-ADVENTURE</span><span class="dot">・</span>
+      <span>SOULS-LIKE</span><span class="dot">・</span>
+      <span>INDEPENDENT STUDIO</span><span class="dot">・</span>
+      <span>UNREAL ENGINE 5</span><span class="dot">・</span>
+      <span>ACTION-ADVENTURE</span><span class="dot">・</span>
+      <span>SOULS-LIKE</span><span class="dot">・</span>
+      <span>INDEPENDENT STUDIO</span><span class="dot">・</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Manu Interactive</h3>
+        <p>An independent studio making atmospheric action games, one deliberate strike at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="index.html">Home</a>
+          <a href="games.html">Games</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Current Build</h4>
+          <p>The Devil Of The Day</p>
+          <p>In Development</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="year"></span> Manu Interactive. All rights reserved.</span>
+      <span>一刀 — Built with intent.</span>
+    </div>
+  </footer>
+
+  <div class="cursor"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+/*=========================================================
+    MANU INTERACTIVE — SCRIPT.JS
+=========================================================*/
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /*==============================
+      PRELOADER
+  ==============================*/
+  const loader = document.getElementById('loader');
+  if (loader) {
+    window.addEventListener('load', () => {
+      setTimeout(() => loader.classList.add('hidden'), 600);
+    });
+    // fallback in case load event already fired / is slow
+    setTimeout(() => loader.classList.add('hidden'), 2200);
+  }
+
+  /*==============================
+      CUSTOM CURSOR
+  ==============================*/
+  const cursor = document.querySelector('.cursor');
+  if (cursor && matchMedia('(hover:hover)').matches) {
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    const raf = () => {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      cursor.style.left = cx + 'px';
+      cursor.style.top = cy + 'px';
+      requestAnimationFrame(raf);
+    };
+    raf();
+    document.querySelectorAll('a, button, .game-card, .pillar, .info-box').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+  }
+
+  /*==============================
+      SAKURA PETALS
+  ==============================*/
+  const petalField = document.getElementById('petals');
+  if (petalField) {
+    const spawnPetal = () => {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const startX = Math.random() * window.innerWidth;
+      const duration = 8 + Math.random() * 8;
+      const size = 8 + Math.random() * 8;
+      petal.style.left = startX + 'px';
+      petal.style.width = size + 'px';
+      petal.style.height = size + 'px';
+      petal.style.animationDuration = duration + 's';
+      petalField.appendChild(petal);
+      setTimeout(() => petal.remove(), duration * 1000);
+    };
+    setInterval(spawnPetal, 900);
+    for (let i = 0; i < 5; i++) setTimeout(spawnPetal, i * 300);
+  }
+
+  /*==============================
+      HEADER / MOBILE MENU
+  ==============================*/
+  const header = document.querySelector('header');
+  const navList = document.querySelector('nav ul');
+  const menuBtn = document.querySelector('.menu');
+
+  window.addEventListener('scroll', () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  if (menuBtn && navList) {
+    menuBtn.addEventListener('click', () => navList.classList.toggle('active'));
+    navList.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => navList.classList.remove('active'))
+    );
+  }
+
+  // mark active nav link by current page
+  const current = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('nav ul a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (href === current || (current === '' && href === 'index.html')) {
+      a.classList.add('active');
+    }
+  });
+
+  /*==============================
+      SCROLL REVEAL + SEAL STAMP
+  ==============================*/
+  const revealEls = document.querySelectorAll('.seal-reveal');
+  if (revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          const stamp = entry.target.querySelector('.seal-stamp');
+          if (stamp && !stamp.classList.contains('stamped')) {
+            setTimeout(() => stamp.classList.add('stamped'), 250);
+          }
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /*==============================
+      GAME MODAL
+  ==============================*/
+  const modalOverlay = document.querySelector('.modal-overlay');
+  if (modalOverlay) {
+    const modalTitle = modalOverlay.querySelector('#modalTitle');
+    const modalGenre = modalOverlay.querySelector('#modalGenre');
+    const modalSynopsis = modalOverlay.querySelector('#modalSynopsis');
+    const modalList = modalOverlay.querySelector('#modalGameplayList');
+    const modalClose = modalOverlay.querySelector('.modal-close');
+    const videoBox = modalOverlay.querySelector('#modalVideo');
+
+    // poster/thumbnail for the trailer box — swap for your own art any time
+    const POSTER_IMG = 'assets/samurai.png';
+
+    const gameData = {
+      'devil-of-the-day': {
+        title: 'The Devil Of The Day',
+        genre: 'Dark Fantasy · Souls-like · Folk Horror',
+        // Add a real YouTube video ID here once a trailer exists
+        // (the part after "v=" in the YouTube URL)
+        youtubeId: '',
+        gameplay: [
+          'Weighted, punish-and-reward sword combat built around stance-breaking and precise parries',
+          'Every dusk, a different oni rises to claim the village — no two nights play the same',
+          'Boss encounters designed as duels — one honorable, readable rhythm each',
+          'A curse system that trades power for corruption, rewriting your character over time',
+          'Hand-painted ink-wash environments that darken as the devil\'s influence spreads',
+          'New Game+ "Yokai Mode" that remixes boss patterns for returning players'
+        ],
+        synopsis: 'Each sunset, a village bound by an old broken promise must offer up a name — and a devil answers the call. You play a masked ronin sworn to stand between the village and whichever oni the day has sent, cutting a path through folklore, grief, and half-remembered oaths to end the cycle for good. The Devil Of The Day pairs deliberate, high-stakes swordplay with a world that changes its face every time you return.'
+      }
+    };
+
+    const resetVideo = () => {
+      if (!videoBox) return;
+      videoBox.innerHTML = `
+        <img src="${POSTER_IMG}" alt="The Devil Of The Day trailer thumbnail" class="video-poster">
+        <button class="play-btn" id="playTrailer" aria-label="Play trailer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="video-label">Watch the Trailer</span>
+      `;
+    };
+
+    const playTrailer = (youtubeId) => {
+      if (!videoBox) return;
+      if (!youtubeId) {
+        videoBox.innerHTML = `<span class="video-label" style="position:static; text-align:center; padding:0 20px;">Trailer coming soon — add a YouTube video ID in script.js to enable playback.</span>`;
+        return;
+      }
+      videoBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0" title="The Devil Of The Day trailer" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    };
+
+    // delegated click so it works after resetVideo() re-renders the button
+    videoBox && videoBox.addEventListener('click', (e) => {
+      if (e.target.closest('#playTrailer')) {
+        playTrailer(gameData['devil-of-the-day'].youtubeId);
+      }
+    });
+
+    const openModal = (key) => {
+      const data = gameData[key];
+      if (!data) return;
+      resetVideo();
+      modalTitle.textContent = data.title;
+      modalGenre.textContent = data.genre;
+      modalSynopsis.textContent = data.synopsis;
+      modalList.innerHTML = data.gameplay.map(item => `<li>${item}</li>`).join('');
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(resetVideo, 400);
+    };
+
+    document.querySelectorAll('[data-game]').forEach(card => {
+      card.addEventListener('click', () => openModal(card.dataset.game));
+    });
+
+    modalClose && modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+
+  /*==============================
+      CONTACT FORM (live submission)
+  ==============================*/
+  const contactForm = document.querySelector('.contact-form');
+  if (contactForm) {
+    const note = document.querySelector('.form-note');
+    const submitBtn = contactForm.querySelector('.submit-btn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+      if (note) {
+        note.textContent = '';
+        note.classList.remove('show', 'success', 'error');
+      }
+
+      try {
+        // FormSubmit's AJAX endpoint expects a JSON body (see
+        // https://formsubmit.co/ajax-documentation), not multipart/form-data,
+        // so the form fields are converted to a plain object first.
+        const payload = Object.fromEntries(new FormData(contactForm).entries());
+        const ajaxAction = contactForm.getAttribute('action').replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        const response = await fetch(ajaxAction, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error('Request failed');
+
+        if (note) {
+          note.textContent = 'Message sealed. We read every dispatch and reply within a few days.';
+          note.classList.add('show', 'success');
+        }
+        contactForm.reset();
+      } catch (err) {
+        if (note) {
+          note.textContent = 'Something went wrong sending your message. Please email us directly.';
+          note.classList.add('show', 'error');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  }
+
+  /*==============================
+      GLOBAL SCROLL INDICATOR
+      Fixed to the bottom of the viewport on every page.
+      Reads "Scroll" while there's more page below, and
+      switches to "The End" once you've hit the bottom.
+  ==============================*/
+  const scrollIndicator = document.createElement('div');
+  scrollIndicator.className = 'global-scroll';
+  scrollIndicator.innerHTML = '<span class="scroll-line"></span><span class="scroll-label">Scroll</span>';
+  document.body.appendChild(scrollIndicator);
+  const scrollLabel = scrollIndicator.querySelector('.scroll-label');
+
+  const updateScrollIndicator = () => {
+    const pageHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+    const scrolledToBottom = (window.scrollY + window.innerHeight) >= (pageHeight - 6);
+    if (scrolledToBottom) {
+      scrollLabel.textContent = 'The End';
+      scrollIndicator.classList.add('at-bottom');
+    } else {
+      scrollLabel.textContent = 'Scroll';
+      scrollIndicator.classList.remove('at-bottom');
+    }
+  };
+
+  updateScrollIndicator();
+  window.addEventListener('scroll', updateScrollIndicator, { passive: true });
+  window.addEventListener('resize', updateScrollIndicator);
+
+  /*==============================
+      FOOTER YEAR
+  ==============================*/
+  document.querySelectorAll('.year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+
+});
+
+/*=========================================================
+    MANU INTERACTIVE
+    STUDIO SITE — STYLE.CSS
+=========================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Jost:wght@300;400;500;600;700&family=Cinzel:wght@600;700;800&display=swap');
+
+/*==============================
+    ROOT / TOKENS
+==============================*/
+:root{
+    --paper:#f2efe6;
+    --paper-soft:#e9e4d4;
+    --ink:#141311;
+    --ink-soft:#4a463d;
+    --seal:#a3272a;
+    --seal-dark:#7c1d1f;
+    --gold:#a1813f;
+    --line: rgba(20,19,17,.12);
+
+    --display:'Shippori Mincho', serif;
+    --body:'Jost', sans-serif;
+    --accent:'Cinzel', serif; /* dramatic accent for The Devil Of The Day branding */
+
+    --radius:24px;
+    --ease: cubic-bezier(.16,.84,.44,1);
+    --shadow: 0 25px 60px rgba(20,19,17,.10);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+    font-weight:400;
+}
+
+a{ text-decoration:none; color:inherit; }
+ul{ list-style:none; }
+img{ display:block; max-width:100%; }
+button{ font-family:inherit; border:none; background:none; cursor:pointer; }
+
+::selection{ background:var(--seal); color:var(--paper); }
+
+::-webkit-scrollbar{ width:9px; }
+::-webkit-scrollbar-track{ background:var(--paper-soft); }
+::-webkit-scrollbar-thumb{ background:var(--ink); border-radius:50px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--seal); }
+
+/*==============================
+    UTILITY / TYPE
+==============================*/
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--seal);
+    font-weight:600;
+    margin-bottom:18px;
+}
+.eyebrow::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--seal);
+}
+.jp{
+    font-family:var(--display);
+}
+.accent-font{
+    font-family:var(--accent);
+    letter-spacing:1px;
+}
+
+/*==============================
+    CURSOR (brush dot)
+==============================*/
+.cursor{
+    position:fixed;
+    width:14px;
+    height:14px;
+    border:1.5px solid var(--seal);
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:999999;
+    transition:width .2s var(--ease), height .2s var(--ease), background .2s var(--ease), opacity .3s;
+    mix-blend-mode:multiply;
+}
+.cursor.active{
+    width:42px; height:42px;
+    background:rgba(163,39,42,.14);
+}
+@media(max-width:900px){ .cursor{ display:none; } }
+
+/*==============================
+    PRELOADER — SEAL STAMP
+==============================*/
+#loader{
+    position:fixed; inset:0;
+    background:var(--paper);
+    display:flex; justify-content:center; align-items:center;
+    flex-direction:column;
+    z-index:999999;
+    transition:opacity .7s var(--ease), visibility .7s;
+}
+#loader.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+.seal-mark{
+    width:110px; height:110px;
+    border:3px solid var(--seal);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px;
+    color:var(--seal);
+    transform:scale(2.6) rotate(8deg);
+    opacity:0;
+    animation: stampDown .7s var(--ease) .15s forwards;
+}
+.seal-mark img{ width:100%; height:100%; object-fit:contain; }
+#loader p{
+    margin-top:22px;
+    letter-spacing:5px;
+    font-size:11px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    opacity:0;
+    animation: fadeUp .6s var(--ease) .7s forwards;
+}
+@keyframes stampDown{
+    0%{ transform:scale(2.6) rotate(8deg); opacity:0; }
+    60%{ transform:scale(.92) rotate(-3deg); opacity:1; }
+    100%{ transform:scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes fadeUp{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/*==============================
+    BACKGROUND
+==============================*/
+.background{ position:fixed; inset:0; overflow:hidden; z-index:-100; }
+.background::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(20,19,17,.06) 1px, transparent 1px);
+    background-size:18px 18px;
+    opacity:.35;
+}
+.wash{
+    position:absolute;
+    width:900px; height:900px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(163,39,42,.10), transparent 65%);
+    left:70%; top:15%;
+    transform:translate(-50%,-50%);
+}
+.wash.two{
+    left:10%; top:80%;
+    background:radial-gradient(circle, rgba(161,129,63,.10), transparent 65%);
+}
+.vertical-kanji{
+    position:absolute;
+    right:3%; top:50%;
+    transform:translateY(-50%);
+    font-family:var(--display);
+    font-size:230px;
+    font-weight:800;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(20,19,17,.07);
+    user-select:none;
+}
+#petals{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+.petal{
+    position:fixed; top:-40px;
+    width:14px; height:14px;
+    background:#c98b8f;
+    border-radius:13px 13px 2px 13px;
+    transform:rotate(45deg);
+    pointer-events:none;
+    opacity:.75;
+    animation: petalFall linear forwards;
+}
+@keyframes petalFall{
+    0%{ transform:translateY(-40px) rotate(0deg); opacity:0; }
+    10%{ opacity:.8; }
+    100%{ transform:translateY(120vh) translateX(200px) rotate(680deg); opacity:0; }
+}
+
+/*==============================
+    HEADER / NAV
+==============================*/
+header{
+    position:fixed; top:22px; left:50%;
+    transform:translateX(-50%);
+    width:92%; max-width:1400px;
+    z-index:1000;
+    transition:.4s var(--ease);
+}
+nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 30px;
+    border-radius:60px;
+    background:rgba(242,239,230,.6);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(20,19,17,.08);
+    transition:.35s;
+}
+header.scrolled nav{
+    background:rgba(242,239,230,.92);
+    box-shadow: var(--shadow);
+}
+.logo{ display:flex; align-items:center; gap:12px; }
+.logo .mark{
+    width:34px; height:34px;
+    border:2px solid var(--seal);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    padding:6px;
+    color:var(--seal);
+    transition:.4s;
+}
+.logo .mark img{ width:100%; height:100%; object-fit:contain; }
+.logo:hover .mark{ transform:rotate(18deg) scale(1.08); }
+.logo h2{
+    font-family:var(--display);
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+.logo span{
+    display:block;
+    font-size:9px;
+    letter-spacing:4px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-top:2px;
+}
+nav ul{ display:flex; gap:42px; }
+nav ul li a{
+    position:relative;
+    font-size:13px; font-weight:500;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+nav ul li a::after{
+    content:""; position:absolute; left:0; bottom:-8px;
+    width:0; height:1.5px; background:var(--seal);
+    transition:.35s var(--ease);
+}
+nav ul li a:hover, nav ul li a.active{ color:var(--seal); }
+nav ul li a.active::after, nav ul li a:hover::after{ width:100%; }
+
+.hire-btn{
+    padding:14px 30px;
+    border-radius:50px;
+    background:var(--ink);
+    color:var(--paper);
+    font-size:12px; font-weight:600;
+    letter-spacing:2px; text-transform:uppercase;
+    overflow:hidden; position:relative;
+    transition:.35s;
+}
+.hire-btn::before{
+    content:""; position:absolute; left:-120%; top:0;
+    width:70%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transform:skewX(-25deg); transition:.8s;
+}
+.hire-btn:hover{ background:var(--seal); transform:translateY(-4px); }
+.hire-btn:hover::before{ left:160%; }
+
+.menu{ display:none; font-size:26px; cursor:pointer; }
+
+@media(max-width:920px){
+    nav ul{
+        position:fixed; right:-100%; top:0;
+        width:280px; height:100vh;
+        background:var(--paper);
+        display:flex; flex-direction:column; justify-content:center; gap:38px;
+        padding-left:45px;
+        transition:.45s var(--ease);
+        box-shadow:-10px 0 40px rgba(0,0,0,.12);
+    }
+    nav ul.active{ right:0; }
+    .hire-btn{ display:none; }
+    .menu{ display:block; }
+}
+
+/*==============================
+    SECTION SHELL
+==============================*/
+section{ padding:150px 8% 120px; position:relative; }
+.section-tight{ padding-top:170px; }
+.title{ margin-bottom:70px; position:relative; }
+.title.center{ text-align:center; }
+.title h2{
+    font-family:var(--display);
+    font-size:56px;
+    font-weight:700;
+    letter-spacing:.5px;
+    line-height:1.15;
+}
+
+/*==============================
+    SEAL STAMP REVEAL
+==============================*/
+.stamp-wrap{ position:relative; display:inline-block; }
+.seal-reveal{
+    opacity:0;
+    transform:translateY(46px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.seal-reveal.show{ opacity:1; transform:translateY(0); }
+.seal-stamp{
+    position:absolute;
+    width:120px; height:120px;
+    border:3px solid var(--seal);
+    border-radius:50%;
+    top:-30px; right:-40px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display);
+    font-size:13px; letter-spacing:2px;
+    color:var(--seal);
+    text-align:center;
+    transform:scale(2.4) rotate(-14deg);
+    opacity:0;
+    pointer-events:none;
+    z-index:5;
+}
+.seal-stamp.stamped{
+    animation: stampDown .55s var(--ease) forwards;
+}
+
+/*==============================
+    BUTTONS (generic)
+==============================*/
+.btn-outline{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 34px;
+    border:1.5px solid var(--ink);
+    border-radius:50px;
+    font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    transition:.35s;
+}
+.btn-outline:hover{ background:var(--ink); color:var(--paper); transform:translateY(-4px); }
+
+/*==============================
+    FOOTER
+==============================*/
+footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:55px 8% 40px;
+    position:relative;
+}
+footer::before{
+    content:""; position:absolute; top:0; left:0; width:100%; height:1px;
+    background:rgba(255,255,255,.08);
+}
+.footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:40px;
+    padding-bottom:40px;
+}
+.footer-brand h3{ font-family:var(--display); font-size:24px; margin-bottom:10px; }
+.footer-brand p{ color:#9c988c; font-size:14px; max-width:320px; line-height:1.7; }
+.footer-links{ display:flex; gap:50px; flex-wrap:wrap; }
+.footer-col h4{ font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--seal); margin-bottom:16px; }
+.footer-col a, .footer-col p{ display:block; color:#c9c6bb; font-size:14px; margin-bottom:10px; transition:.3s; }
+.footer-col a:hover{ color:var(--paper); padding-left:4px; }
+.footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:15px;
+    padding-top:28px;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:12px; letter-spacing:1px; color:#7a776c;
+}
+
+@media(max-width:768px){
+    section{ padding:130px 6% 90px; }
+    .title h2{ font-size:38px; }
+    footer{ padding:45px 6% 30px; }
+}
+
+/*=========================================================
+    HOME — HERO
+=========================================================*/
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:54% 46%;
+    align-items:center;
+    padding:0 8%;
+    position:relative;
+    overflow:hidden;
+}
+.hero-left{ z-index:20; max-width:640px; }
+.hero-left .eyebrow{ opacity:0; animation: fadeUp .8s var(--ease) .3s forwards; }
+.hero-left h1{
+    font-family:var(--display);
+    font-size:84px;
+    line-height:1.24;
+    font-weight:700;
+    letter-spacing:.5px;
+    margin-bottom:28px;
+}
+.hero-left h1 .line-mask{
+    display:block;
+    overflow:hidden;
+}
+.hero-left h1 .line-mask span{
+    display:block;
+    transform:translateY(110%);
+    animation: lineUp .9s var(--ease) forwards;
+}
+.hero-left h1 .line-mask:nth-child(1) span{ animation-delay:.45s; }
+.hero-left h1 .line-mask:nth-child(2) span{ animation-delay:.6s; color:var(--seal); }
+.hero-left h1 .line-mask:nth-child(3) span{ animation-delay:.75s; }
+@keyframes lineUp{ to{ transform:translateY(0); } }
+
+.hero-left p{
+    font-size:17px; color:var(--ink-soft); line-height:1.9;
+    max-width:460px; margin-bottom:42px;
+    opacity:0; animation: fadeUp .8s var(--ease) 1s forwards;
+}
+.hero-buttons{ display:flex; gap:20px; opacity:0; animation: fadeUp .8s var(--ease) 1.15s forwards; }
+.btn-dark{
+    padding:17px 36px; background:var(--ink); color:var(--paper);
+    border-radius:50px; font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    position:relative; overflow:hidden; transition:.35s;
+}
+.btn-dark::before{
+    content:""; position:absolute; left:-120%; top:0; width:70%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transform:skewX(-25deg); transition:.8s;
+}
+.btn-dark:hover{ background:var(--seal); transform:translateY(-4px); }
+.btn-dark:hover::before{ left:160%; }
+
+.hero-right{
+    position:absolute; right:-1%; bottom:0;
+    width:47%; height:100%;
+    display:flex; justify-content:center; align-items:flex-end;
+    z-index:5;
+}
+.hero-right img{
+    width:auto; height:88vh; max-width:none; object-fit:contain;
+    user-select:none; pointer-events:none;
+    filter: drop-shadow(0 45px 70px rgba(20,19,17,.25));
+    opacity:0;
+    animation: riseIn 1.3s var(--ease) .3s forwards, floatHero 6s ease-in-out 1.6s infinite;
+}
+@keyframes riseIn{
+    from{ opacity:0; transform:translateY(60px) scale(1.02); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes floatHero{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+}
+.hero-right::before{
+    content:""; position:absolute; width:380px; height:40px;
+    background:rgba(20,19,17,.16); border-radius:50%; filter:blur(20px);
+    bottom:5px; left:50%; transform:translateX(-50%); z-index:-1;
+}
+.eye-glow{
+    position:absolute;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--seal);
+    box-shadow:0 0 18px 6px rgba(163,39,42,.55);
+    top:29%; left:51%;
+    animation: eyePulse 2.4s ease-in-out infinite;
+    z-index:6; pointer-events:none;
+}
+@keyframes eyePulse{
+    0%,100%{ opacity:.55; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.5); }
+}
+
+.hero::before{
+    content:"影"; position:absolute; left:6%; top:120px;
+    font-family:var(--display); font-size:200px; font-weight:800;
+    color:transparent; -webkit-text-stroke:1.5px rgba(20,19,17,.06);
+    z-index:1;
+}
+@keyframes bounce{ 0%,100%{ transform:translateY(0); opacity:1;} 50%{ transform:translateY(10px); opacity:.4; } }
+
+/*==============================
+    GLOBAL SCROLL INDICATOR
+    (fixed to the viewport on every page; becomes "The End" at the bottom)
+==============================*/
+.global-scroll{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    letter-spacing:4px; font-size:11px; color:var(--ink-soft);
+    text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    z-index:600;
+    opacity:0; animation: fadeUp .8s var(--ease) 1.4s forwards;
+    transition:color .4s var(--ease);
+    pointer-events:none;
+}
+.global-scroll .scroll-line{
+    width:1.5px; height:40px; background:var(--seal);
+    animation:bounce 2s infinite;
+    transition:height .4s var(--ease), opacity .4s var(--ease);
+}
+.global-scroll.at-bottom{ color:var(--seal); }
+.global-scroll.at-bottom .scroll-line{
+    height:14px; opacity:.8; animation:none;
+}
+@media(max-width:900px){
+    .global-scroll{ bottom:18px; }
+}
+
+@media(max-width:1150px){
+    .hero{ grid-template-columns:1fr; text-align:center; padding-top:150px; min-height:auto; }
+    .hero-left{ margin:auto; }
+    .hero-buttons{ justify-content:center; }
+    .hero-right{ position:relative; width:100%; right:0; margin-top:30px; height:auto; }
+    .hero-right img{ height:60vh; }
+    .hero::before{ left:50%; transform:translateX(-50%); }
+    .eye-glow{ display:none; }
+}
+@media(max-width:768px){
+    .hero-left h1{ font-size:48px; }
+    .hero-left p{ font-size:15px; }
+    .hero-right img{ height:44vh; }
+}
+
+/*=========================================================
+    HOME — PILLARS
+=========================================================*/
+.pillars{ background:rgba(255,255,255,.3); }
+.pillar-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.pillar{
+    position:relative;
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(14px);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:44px 38px;
+    transition:.4s var(--ease);
+    box-shadow: var(--shadow);
+}
+.pillar:hover{ transform:translateY(-10px); border-color:rgba(163,39,42,.35); }
+.pillar .num{
+    font-family:var(--display); font-size:13px; color:var(--seal); letter-spacing:2px;
+    margin-bottom:22px; display:block;
+}
+.pillar h3{ font-family:var(--display); font-size:26px; margin-bottom:16px; }
+.pillar p{ color:var(--ink-soft); line-height:1.8; font-size:15px; margin-bottom:22px; }
+.pillar a{ font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:3px; transition:.3s; }
+.pillar a:hover{ color:var(--seal); border-color:var(--seal); }
+
+/*=========================================================
+    HOME — MANIFESTO / MARQUEE
+=========================================================*/
+.manifesto{ text-align:center; }
+.manifesto p{
+    font-family:var(--display);
+    font-size:38px; line-height:1.55; max-width:900px; margin:0 auto;
+}
+.manifesto p .accent{ color:var(--seal); }
+
+.marquee{
+    overflow:hidden; white-space:nowrap;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:26px 0;
+}
+.marquee-track{
+    display:inline-block; padding-left:100%;
+    animation: scrollLeft 26s linear infinite;
+}
+.marquee-track span{
+    font-family:var(--display); font-size:22px; margin:0 40px; color:var(--ink-soft);
+}
+.marquee-track span.dot{ color:var(--seal); }
+@keyframes scrollLeft{ from{ transform:translateX(0); } to{ transform:translateX(-100%); } }
+
+@media(max-width:1150px){
+    .pillar-grid{ grid-template-columns:1fr; }
+    .manifesto p{ font-size:26px; }
+}
+
+/*=========================================================
+    GAMES PAGE
+=========================================================*/
+.games-hero{ padding-top:190px; padding-bottom:60px; text-align:center; }
+.games-hero h1{ font-family:var(--display); font-size:64px; margin-bottom:20px; }
+.games-hero p{ color:var(--ink-soft); max-width:620px; margin:0 auto; font-size:16px; line-height:1.8; }
+
+.game-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:34px;
+}
+.game-card{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--ink);
+    color:var(--paper);
+    min-height:440px;
+    padding:34px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,.06);
+    transition:.5s var(--ease);
+}
+.game-card:not(.locked):hover{ transform:translateY(-12px); box-shadow:0 40px 80px rgba(20,19,17,.35); }
+.game-card .tag{
+    position:absolute; top:28px; left:28px; z-index:2;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--seal);
+    display:flex; align-items:center; gap:8px;
+}
+.game-card .tag::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--seal); }
+.game-card h3{ font-family:var(--display); font-size:32px; margin-bottom:10px; position:relative; z-index:2; }
+.game-card .genre{ font-size:13px; color:#b8b4a6; letter-spacing:1px; margin-bottom:16px; position:relative; z-index:2; }
+.game-card .open-cue{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--paper); opacity:.75;
+    position:relative; z-index:2;
+}
+.game-card .open-cue svg{ width:14px; height:14px; transition:.35s; }
+.game-card:hover .open-cue svg{ transform:translateX(5px); }
+
+.game-card::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(circle at 75% 20%, rgba(163,39,42,.35), transparent 55%);
+    opacity:.7; transition:.5s;
+}
+.game-card:hover::before{ opacity:1; }
+.game-card .crest{
+    position:absolute; right:-30px; top:-30px;
+    font-family:var(--display); font-size:200px; font-weight:800;
+    color:rgba(255,255,255,.04);
+}
+
+/* card carrying the samurai artwork, layered over the dark card background */
+.game-card .card-art{
+    position:absolute; z-index:1;
+    right:-8%; bottom:-8%; height:118%; width:auto; max-width:none;
+    opacity:.92;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));
+    pointer-events:none;
+    user-select:none;
+}
+
+/* small lock badge — used on cards that are still sealed but previewable */
+.game-card .lock-badge{
+    position:absolute; top:26px; right:26px; z-index:3;
+    width:36px; height:36px; border-radius:50%;
+    background:rgba(20,19,17,.4);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px;
+}
+
+.game-card.locked{
+    cursor:default;
+    background:var(--paper-soft);
+    color:var(--ink);
+    align-items:center; justify-content:center; text-align:center;
+    border:1px dashed rgba(20,19,17,.2);
+}
+.game-card.locked .lock-icon{ font-size:26px; margin-bottom:16px; opacity:.5; }
+.game-card.locked h3{ font-size:22px; color:var(--ink-soft); }
+.game-card.locked p{ font-size:13px; color:#8b8778; margin-top:8px; letter-spacing:1px; text-transform:uppercase; }
+
+@media(max-width:1100px){ .game-grid{ grid-template-columns:1fr 1fr; } }
+@media(max-width:700px){
+    .game-grid{ grid-template-columns:1fr; }
+    .games-hero h1{ font-size:42px; }
+}
+
+/*==============================
+    GAME MODAL
+==============================*/
+.modal-overlay{
+    position:fixed; inset:0; z-index:9998;
+    background:rgba(20,19,17,.6);
+    backdrop-filter:blur(6px);
+    opacity:0; visibility:hidden;
+    transition:.4s var(--ease);
+    display:flex; align-items:center; justify-content:center;
+    padding:30px;
+}
+.modal-overlay.open{ opacity:1; visibility:visible; }
+.modal-box{
+    background:var(--paper);
+    border-radius:28px;
+    width:100%; max-width:780px;
+    max-height:86vh;
+    overflow-y:auto;
+    position:relative;
+    padding:54px;
+    transform:scale(.9) translateY(30px);
+    opacity:0;
+    transition:.45s var(--ease);
+    box-shadow:0 60px 120px rgba(0,0,0,.4);
+}
+.modal-overlay.open .modal-box{ transform:scale(1) translateY(0); opacity:1; }
+.modal-close{
+    position:absolute; top:26px; right:26px;
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; transition:.3s;
+}
+.modal-close:hover{ background:var(--ink); color:var(--paper); transform:rotate(90deg); }
+
+.modal-eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.modal-eyebrow span{ font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--seal); }
+.modal-box h2{ font-family:var(--accent); font-size:38px; margin-bottom:6px; letter-spacing:1px; }
+.modal-genre{ font-size:14px; color:var(--ink-soft); margin-bottom:30px; letter-spacing:.5px; }
+
+.gameplay-list{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px;
+    margin-bottom:36px;
+}
+.gameplay-list li{
+    background:rgba(255,255,255,.65);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:13.5px;
+    display:flex; align-items:flex-start; gap:10px;
+    line-height:1.5;
+}
+.gameplay-list li::before{ content:"鬼"; font-family:var(--display); color:var(--seal); font-size:15px; flex-shrink:0; }
+
+.modal-box .synopsis-label{ font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px; }
+.modal-box .synopsis{ font-size:15.5px; line-height:1.9; color:var(--ink); margin-bottom:10px; }
+
+@media(max-width:600px){
+    .modal-box{ padding:36px 24px; }
+    .modal-box h2{ font-size:28px; }
+    .gameplay-list{ grid-template-columns:1fr; }
+}
+
+/*=========================================================
+    ABOUT PAGE
+=========================================================*/
+.about-hero{ padding-top:190px; padding-bottom:40px; }
+.about-hero .lede{
+    font-family:var(--display); font-size:40px; line-height:1.5; max-width:820px;
+}
+.about-hero .lede .accent{ color:var(--seal); }
+
+.story{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;
+}
+.story .story-text p{ color:var(--ink-soft); line-height:1.9; margin-bottom:22px; font-size:15.5px; }
+.story-figures{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.figure{
+    background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:20px;
+    padding:30px; text-align:center;
+}
+.figure .value{ font-family:var(--display); font-size:38px; color:var(--seal); }
+.figure .label{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-soft); margin-top:8px; }
+
+.founder{ background:rgba(255,255,255,.32); }
+.founder-card{
+    display:grid; grid-template-columns:320px 1fr; gap:60px; align-items:center;
+    background:rgba(255,255,255,.7);
+    border:1px solid var(--line);
+    border-radius:32px;
+    padding:50px;
+    box-shadow:var(--shadow);
+}
+.founder-portrait{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    background:var(--ink);
+    aspect-ratio:3/4;
+    display:flex; align-items:flex-end; justify-content:center;
+}
+.founder-portrait img.portrait-img{ height:105%; width:auto; max-width:none; object-fit:contain; }
+.founder-portrait .ring{
+    position:absolute; top:20px; left:20px;
+    width:56px; height:56px; border-radius:50%;
+    border:2px solid var(--seal);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); color:var(--seal); font-size:22px; text-align:center;
+    background:rgba(20,19,17,.4); backdrop-filter:blur(4px);
+}
+.founder-info h3{ font-family:var(--display); font-size:38px; margin-bottom:6px; }
+.founder-role{ color:var(--seal); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px; }
+.founder-info p{ color:var(--ink-soft); line-height:1.9; font-size:15.5px; margin-bottom:16px; }
+.founder-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.founder-tags span{
+    font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    padding:9px 16px; border:1px solid var(--line); border-radius:50px; color:var(--ink-soft);
+}
+
+.roster-note{
+    margin-top:60px; text-align:center;
+    border:1px dashed rgba(20,19,17,.2);
+    border-radius:20px; padding:44px;
+}
+.roster-note h4{ font-family:var(--display); font-size:22px; margin-bottom:10px; }
+.roster-note p{ color:var(--ink-soft); font-size:14px; max-width:480px; margin:0 auto; }
+
+@media(max-width:1000px){
+    .story{ grid-template-columns:1fr; }
+    .founder-card{ grid-template-columns:1fr; padding:36px; }
+    .founder-portrait{ max-width:280px; margin:0 auto; }
+}
+@media(max-width:600px){
+    .about-hero .lede{ font-size:28px; }
+}
+
+/*=========================================================
+    CONTACT PAGE
+=========================================================*/
+.contact-hero{ padding-top:190px; text-align:center; padding-bottom:20px; }
+.contact-hero h1{ font-family:var(--display); font-size:60px; margin-bottom:18px; }
+.contact-hero p{ color:var(--ink-soft); max-width:560px; margin:0 auto; line-height:1.8; }
+
+.contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;
+}
+.contact-form{ display:flex; flex-direction:column; gap:22px; }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field label{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-soft); }
+.field input, .field textarea, .field select{
+    font-family:var(--body);
+    background:rgba(255,255,255,.6);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:14.5px;
+    color:var(--ink);
+    transition:.3s;
+    resize:vertical;
+}
+.field input:focus, .field textarea:focus, .field select:focus{
+    outline:none; border-color:var(--seal); background:rgba(255,255,255,.9);
+}
+.submit-btn{
+    align-self:flex-start;
+    padding:17px 40px; background:var(--ink); color:var(--paper);
+    border-radius:50px; font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    transition:.35s;
+}
+.submit-btn:hover{ background:var(--seal); transform:translateY(-4px); }
+.form-note{
+    margin-top:14px; font-size:13px; color:var(--seal);
+    opacity:0; height:0; overflow:hidden; transition:.4s;
+}
+.form-note.show{ opacity:1; height:auto; }
+
+.contact-side{ display:flex; flex-direction:column; gap:22px; }
+.info-box{
+    background:rgba(255,255,255,.7); border:1px solid var(--line); border-radius:20px;
+    padding:30px; transition:.35s;
+}
+.info-box:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+.info-box h4{ font-family:var(--display); font-size:19px; margin-bottom:8px; }
+.info-box p, .info-box a{ color:var(--ink-soft); font-size:14px; line-height:1.7; }
+
+@media(max-width:950px){
+    .contact-grid{ grid-template-columns:1fr; }
+    .contact-hero h1{ font-size:38px; }
+}
+
+/*==============================
+    MODAL — TRAILER VIDEO
+==============================*/
+.modal-video{
+    position:relative;
+    width:calc(100% + 108px);
+    margin:-54px -54px 32px;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    background:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:28px 28px 0 0;
+}
+.modal-video .video-poster{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:contain;
+    filter:brightness(.8);
+}
+.modal-video::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,19,17,.25), rgba(20,19,17,.65));
+}
+.modal-video .play-btn{
+    position:relative; z-index:2;
+    width:78px; height:78px;
+    border-radius:50%;
+    background:rgba(242,239,230,.92);
+    color:var(--seal);
+    display:flex; align-items:center; justify-content:center;
+    transition:.35s var(--ease);
+    box-shadow:0 0 0 0 rgba(163,39,42,.5);
+    animation: playPulse 2.4s ease-in-out infinite;
+}
+.modal-video .play-btn svg{ width:28px; height:28px; margin-left:4px; }
+.modal-video .play-btn:hover{ transform:scale(1.1); background:var(--seal); color:var(--paper); }
+@keyframes playPulse{
+    0%{ box-shadow:0 0 0 0 rgba(163,39,42,.45); }
+    70%{ box-shadow:0 0 0 22px rgba(163,39,42,0); }
+    100%{ box-shadow:0 0 0 0 rgba(163,39,42,0); }
+}
+.modal-video .video-label{
+    position:absolute; bottom:18px; left:24px; z-index:2;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--paper);
+    opacity:.85;
+}
+.modal-video iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3;
+}
+@media(max-width:600px){
+    .modal-video{ width:calc(100% + 48px); margin:-36px -24px 26px; }
+    .modal-video .play-btn{ width:62px; height:62px; }
+    .modal-video .play-btn svg{ width:22px; height:22px; }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio — Manu Interactive</title>
+<meta name="description" content="Manu Interactive started as one developer, one engine, and one uncompromising belief — never sacrifice quality.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader">
+    <div class="seal-mark"><img src="assets/logo.png" alt="Manu Interactive logo"></div>
+    <p>Unrolling the Scroll</p>
+  </div>
+
+  <div id="petals"></div>
+
+  <div class="background">
+    <div class="wash"></div>
+    <div class="wash two"></div>
+    <div class="vertical-kanji">結</div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="mark"><img src="assets/logo.png" alt="Manu Interactive logo"></span>
+        <div>
+          <h2>Manu</h2>
+          <span>Interactive</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="hire-btn">Work With Us</a>
+      <div class="menu">☰</div>
+    </nav>
+  </header>
+
+  <section class="about-hero">
+    <span class="eyebrow jp">— About the Studio</span>
+    <h1 class="lede">Manu Interactive started as <span class="accent">one developer, one engine,</span> and one uncompromising belief — <span class="accent">never sacrifice quality.</span></h1>
+  </section>
+
+  <section style="padding-top:30px;">
+    <div class="story">
+      <div class="story-text">
+        <p>Manu Interactive is an independent game studio focused on creating premium action experiences powered by Unreal Engine 5. Every mechanic, environment, and animation is built with craftsmanship, attention to detail, and a player-first philosophy.</p>
+      </div>
+      <div class="story-figures">
+        <div class="figure seal-reveal"><div class="value">1</div><div class="label">Title in Development</div></div>
+        <div class="figure seal-reveal"><div class="value">2023</div><div class="label">Studio Founded</div></div>
+        <div class="figure seal-reveal"><div class="value">UE5</div><div class="label">Core Engine</div></div>
+        <div class="figure seal-reveal"><div class="value">100%</div><div class="label">Independent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="founder">
+    <span class="eyebrow jp">結成 — The Founder</span>
+    <div class="title" style="margin-bottom:50px;">
+      <h2>Founder &amp; Creative Director</h2>
+    </div>
+
+    <div class="founder-card seal-reveal show">
+      <div class="founder-portrait">
+        <img class="portrait-img" src="assets/samurai.png" alt="Manu's studio mark — a masked samurai">
+        <div class="ring">侍</div>
+      </div>
+      <div class="founder-info">
+        <h3>Manu</h3>
+        <span class="founder-role">Founder &amp; Creative Director</span>
+        <p>Manu is the founder of Manu Interactive and the lead developer behind The Devil Of The Day. With over 4 years of experience in programming and game development, he specializes in Unreal Engine 5, gameplay systems, and technical design.</p>
+        <p>He leads every aspect of development—from gameplay programming and combat systems to level design, tools development, and creative direction—with a focus on building immersive action experiences that combine technical excellence with memorable gameplay.</p>
+        <div class="founder-tags">
+          <span>4+ Years Experience</span>
+          <span>Unreal Engine 5</span>
+          <span>Blueprints</span>
+          <span>Game Design</span>
+          <span>Technical Design</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roster-note seal-reveal">
+      <h4 class="jp">道場 — Growing the Dojo</h4>
+      <p>Manu Interactive is still a one-person studio today. As The Devil Of The Day grows, so will the roster — reach out on the Contact page if you'd like to be part of what comes next.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Manu Interactive</h3>
+        <p>An independent studio making atmospheric action games, one deliberate strike at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="index.html">Home</a>
+          <a href="games.html">Games</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Current Build</h4>
+          <p>The Devil Of The Day</p>
+          <p>In Development</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="year"></span> Manu Interactive. All rights reserved.</span>
+      <span>一刀 — Built with intent.</span>
+    </div>
+  </footer>
+
+  <div class="cursor"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Manu Interactive</title>
+<meta name="description" content="Get in touch with Manu Interactive.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader">
+    <div class="seal-mark"><img src="assets/logo.png" alt="Manu Interactive logo"></div>
+    <p>Preparing the Dispatch</p>
+  </div>
+
+  <div id="petals"></div>
+
+  <div class="background">
+    <div class="wash"></div>
+    <div class="wash two"></div>
+    <div class="vertical-kanji">文</div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="mark"><img src="assets/logo.png" alt="Manu Interactive logo"></span>
+        <div>
+          <h2>Manu</h2>
+          <span>Interactive</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="hire-btn">Work With Us</a>
+      <div class="menu">☰</div>
+    </nav>
+  </header>
+
+  <section class="contact-hero">
+    <span class="eyebrow jp" style="justify-content:center">連絡 — Contact</span>
+    <h1>Send a Dispatch</h1>
+    <p>Press, playtesting requests, collaboration, or just a note about The Devil Of The Day — every message reaches the founder directly.</p>
+  </section>
+
+  <section style="padding-top:40px;">
+    <div class="contact-grid">
+      <form class="contact-form seal-reveal" id="contactForm" action="https://formsubmit.co/mannerofthevalley@gmail.com" method="POST">
+        <!-- FormSubmit configuration (no backend needed) -->
+        <input type="hidden" name="_subject" value="New dispatch from Manu Interactive">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <!-- honeypot field to cut down on spam bots -->
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="reason">Reason for Contact</label>
+          <select id="reason" name="reason">
+            <option>General Inquiry</option>
+            <option>Press / Media</option>
+            <option>Playtesting</option>
+            <option>Collaboration</option>
+            <option>Careers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Tell us what's on your mind." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Seal &amp; Send</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+
+      <div class="contact-side">
+        <div class="info-box seal-reveal">
+          <h4>Email</h4>
+          <p><a href="mailto:mannerofthevalley@gmail.com">mannerofthevalley@gmail.com</a></p>
+        </div>
+        <div class="info-box seal-reveal">
+          <h4>Response Time</h4>
+          <p>Every message is read personally. Expect a reply within a few business days.</p>
+        </div>
+        <div class="info-box seal-reveal">
+          <h4>Press &amp; Media Kit</h4>
+          <p>A downloadable kit for The Devil Of The Day is in progress — reach out and we'll send assets directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Manu Interactive</h3>
+        <p>An independent studio making atmospheric action games, one deliberate strike at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="index.html">Home</a>
+          <a href="games.html">Games</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Current Build</h4>
+          <p>The Devil Of The Day</p>
+          <p>In Development</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="year"></span> Manu Interactive. All rights reserved.</span>
+      <span>一刀 — Built with intent.</span>
+    </div>
+  </footer>
+
+  <div class="cursor"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games — Manu Interactive</title>
+<meta name="description" content="Explore the games in development at Manu Interactive, starting with The Devil Of The Day.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader">
+    <div class="seal-mark"><img src="assets/logo.png" alt="Manu Interactive logo"></div>
+    <p>Opening the Armory</p>
+  </div>
+
+  <div id="petals"></div>
+
+  <div class="background">
+    <div class="wash"></div>
+    <div class="wash two"></div>
+    <div class="vertical-kanji">作</div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">
+        <span class="mark"><img src="assets/logo.png" alt="Manu Interactive logo"></span>
+        <div>
+          <h2>Manu</h2>
+          <span>Interactive</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="hire-btn">Work With Us</a>
+      <div class="menu">☰</div>
+    </nav>
+  </header>
+
+  <section class="games-hero section-tight">
+    <span class="eyebrow jp" style="justify-content:center">作品 — Our Work</span>
+    <h1>The Games</h1>
+    <p>One title is out of the vault — and still sealed shut. The rest are still being forged — click a card to see how deep it goes.</p>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="game-grid">
+
+      <!-- The Devil Of The Day -->
+      <div class="game-card seal-reveal show" data-game="devil-of-the-day" tabindex="0" role="button" aria-haspopup="dialog">
+        <img class="card-art" src="assets/samurai.png" alt="">
+        <span class="crest jp">鬼</span>
+        <span class="tag">In Development</span>
+        <span class="lock-badge" title="Still sealed">🔒</span>
+        <h3 class="accent-font">The Devil Of The Day</h3>
+        <p class="genre">Dark Fantasy · Souls-like</p>
+        <span class="open-cue">
+          View Details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+
+      <!-- Locked placeholder 1 -->
+      <div class="game-card locked">
+        <span class="lock-icon">🔒</span>
+        <h3>Project Ronin</h3>
+        <p>Details Classified</p>
+      </div>
+
+      <!-- Locked placeholder 2 -->
+      <div class="game-card locked">
+        <span class="lock-icon">🔒</span>
+        <h3>Untitled</h3>
+        <p>Early Concept</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Close">✕</button>
+
+      <div class="modal-video" id="modalVideo">
+        <img src="assets/samurai.png" alt="The Devil Of The Day trailer thumbnail" class="video-poster">
+        <button class="play-btn" id="playTrailer" aria-label="Play trailer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="video-label">Watch the Trailer</span>
+      </div>
+
+      <div class="modal-eyebrow">
+        <span class="jp">戦</span>
+        <span>Gameplay Overview</span>
+      </div>
+      <h2 id="modalTitle">The Devil Of The Day</h2>
+      <p class="modal-genre" id="modalGenre">Dark Fantasy · Souls-like</p>
+
+      <ul class="gameplay-list" id="modalGameplayList"></ul>
+
+      <p class="synopsis-label">The Idea</p>
+      <p class="synopsis" id="modalSynopsis"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Manu Interactive</h3>
+        <p>An independent studio making atmospheric action games, one deliberate strike at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <a href="index.html">Home</a>
+          <a href="games.html">Games</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Current Build</h4>
+          <p>The Devil Of The Day</p>
+          <p>In Development</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="year"></span> Manu Interactive. All rights reserved.</span>
+      <span>一刀 — Built with intent.</span>
+    </div>
+  </footer>
+
+  <div class="cursor"></div>
+  <script src="script.js"></script>
+</body>
+</html>
